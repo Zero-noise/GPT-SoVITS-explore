@@ -1,0 +1,93 @@
+# GPT-SoVITS 推理模块依赖
+# 仅包含推理所需的包，不包含训练相关依赖
+
+# ==================== 核心依赖 ====================
+# 深度学习框架
+torch>=2.0.0
+torchaudio>=2.0.0
+numpy<2.0
+scipy
+
+# ==================== 音频处理 ====================
+librosa==0.10.2
+soundfile
+numba
+ffmpeg-python
+
+# ==================== 模型和特征提取 ====================
+# Transformers (BERT, HuBERT)
+transformers>=4.43,<=4.50
+tokenizers>=0.13,<1
+sentencepiece
+
+# ONNX Runtime (根据平台选择)
+onnxruntime; platform_machine == "aarch64" or platform_machine == "arm64"
+onnxruntime-gpu; platform_machine == "x86_64" or platform_machine == "AMD64"
+
+# ==================== 文本处理 ====================
+# 中文
+pypinyin
+jieba_fast
+jieba
+cn2an
+opencc
+--no-binary=opencc
+
+# 日文
+pyopenjtalk>=0.4.1
+
+# 英文
+g2p_en
+wordsegment
+
+# 韩文
+g2pk2
+ko_pron
+python_mecab_ko; sys_platform != 'win32'
+
+# 粤语
+ToJyutping
+
+# 语言检测和分割
+split-lang
+fast_langdetect>=0.3.1
+
+# ==================== Web API ====================
+fastapi[standard]>=0.115.2
+uvicorn
+pydantic<=2.10.6
+
+# ==================== 其他工具 ====================
+PyYAML
+tqdm
+psutil
+chardet
+peft
+rotary_embedding_torch
+x_transformers
+
+# ==================== 可选依赖 ====================
+# 音频超分辨率（如需启用）
+# ap-bwe
+
+# CTranslate2 加速（可选）
+ctranslate2>=4.0,<5
+
+# Hugging Face Hub
+huggingface_hub>=0.13
+
+# AV (视频/音频处理)
+av>=11
+
+# ==================== 说明 ====================
+# 安装方式:
+# 1. CPU 版本: pip install -r requirements.txt
+# 2. GPU 版本: 先安装 PyTorch GPU 版本，再安装其他依赖
+#    - CUDA 11.8: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#    - CUDA 12.1: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#    然后: pip install -r requirements.txt --no-deps (跳过 torch 重装)
+
+# 注意事项:
+# - 推理模块不需要 pytorch-lightning、tensorboard 等训练工具
+# - 推理模块不需要 gradio（如不使用 Web UI）
+# - 推理模块不需要 funasr、modelscope（不需要 ASR 功能）

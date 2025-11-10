@@ -1,0 +1,106 @@
+# GPT-SoVITS 推理配置文件
+# 用于独立推理模块
+
+# ==================== 模型路径配置 ====================
+
+# GPT 模型权重路径（文本到语义）
+# 支持的格式: .ckpt
+t2s_weights_path: "pretrained_models/gpt_weights.ckpt"
+
+# SoVITS 模型权重路径（语义到音频）
+# 支持的格式: .pth
+vits_weights_path: "pretrained_models/sovits_weights.pth"
+
+# BERT 模型路径
+# 中文推荐: hfl/chinese-roberta-wwm-ext-large
+bert_base_path: "pretrained_models/chinese-roberta-wwm-ext-large"
+
+# HuBERT 模型路径
+# 用于提取音频内容特征
+cnhubert_base_path: "pretrained_models/chinese-hubert-base"
+
+# 说话人验证模型路径
+# 用于提取说话人嵌入（音色特征）
+speaker_verification_path: "pretrained_models/speech_campplus_sv_zh-cn_16k-common.pt"
+
+
+# ==================== 设备配置 ====================
+
+# 推理设备: cuda, cpu, mps(仅Mac)
+device: "cuda"
+
+# 是否使用半精度推理（FP16）
+# 推荐在支持的 GPU 上启用，可加速推理并节省显存
+is_half: true
+
+# CUDA 设备 ID（仅在使用 CUDA 时有效）
+# 如: "0" 或 "0,1" 用于多 GPU
+gpu_id: "0"
+
+
+# ==================== 推理默认参数 ====================
+
+# 文本切分方法
+# 选项: cut0(不切分), cut1(凑四句), cut2(凑50字), cut3(按句号.), cut4(按句点.), cut5(按标点，推荐)
+default_text_split_method: "cut5"
+
+# Top-K 采样
+# 范围: 1-100, 推荐: 3-10
+default_top_k: 5
+
+# Top-P 采样
+# 范围: 0.0-1.0
+default_top_p: 1.0
+
+# 温度参数
+# 范围: 0.1-2.0, 越低越确定
+default_temperature: 1.0
+
+# 重复惩罚
+# 范围: 1.0-2.0, 越高越不重复
+default_repetition_penalty: 1.35
+
+# 语速因子
+# 范围: 0.5-2.0, 1.0为正常速度
+default_speed_factor: 1.0
+
+# 批处理大小
+default_batch_size: 1
+
+# 采样步数（仅 v3/v4 模型）
+# 范围: 8-128, 推荐: 16-64
+default_sample_steps: 32
+
+# 是否启用音频超分辨率（仅 v3/v4）
+default_super_sampling: false
+
+# 并行推理
+default_parallel_infer: true
+
+
+# ==================== 高级配置 ====================
+
+# 批处理阈值
+batch_threshold: 0.75
+
+# 是否分桶
+split_bucket: true
+
+# 片段间隔（秒）
+fragment_interval: 0.3
+
+# 最大文本长度
+max_text_length: 1000
+
+# 音频输出采样率
+# v1/v2/v3: 32000, v4: 48000
+output_sample_rate: 32000
+
+
+# ==================== 日志配置 ====================
+
+# 日志级别: DEBUG, INFO, WARNING, ERROR
+log_level: "INFO"
+
+# 是否打印详细日志
+verbose: false
